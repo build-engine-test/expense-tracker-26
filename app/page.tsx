@@ -3,6 +3,11 @@ import AddExpenseForm from "@/app/_components/add-expense-form";
 import TotalSpent from "@/app/_components/total-spent";
 import ExpenseTable from "@/app/_components/expense-table";
 
+// This page fetches live data from Postgres on every request.
+// Opt out of static generation so Next.js does not attempt to prerender
+// during `next build` when no database is available.
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const [rows, total] = await Promise.all([listExpenses(), sumExpenses()]);
 

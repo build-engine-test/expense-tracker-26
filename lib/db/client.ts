@@ -17,7 +17,10 @@ declare global {
 }
 
 const sql: postgres.Sql =
-  globalThis.__postgresClient ?? postgres(DATABASE_URL);
+  globalThis.__postgresClient ??
+  postgres(DATABASE_URL, {
+    ssl: process.env.NODE_ENV === "production" ? "require" : false,
+  });
 
 if (process.env.NODE_ENV !== "production") {
   globalThis.__postgresClient = sql;
